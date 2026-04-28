@@ -2,11 +2,16 @@ node_modules/
 dist/
 .turbo/
 *.env
+!.env.example
 .env.local
 .env.*.local
 *.log
 .DS_Store
 Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 *.sqlite
 *.db
 coverage/
