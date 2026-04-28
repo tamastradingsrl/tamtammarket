@@ -8,6 +8,10 @@ import ProductsPage from "@/pages/products/ProductsPage";
 import InventoryPage from "@/pages/inventory/InventoryPage";
 import ReportsPage from "@/pages/reports/ReportsPage";
 import SettingsPage from "@/pages/settings/SettingsPage";
+import CustomersPage from "@/pages/customers/CustomersPage";
+import ProcurementPage from "@/pages/procurement/ProcurementPage";
+import PromotionsPage from "@/pages/promotions/PromotionsPage";
+import ExpensesPage from "@/pages/expenses/ExpensesPage";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { accessToken } = useAuthStore();
@@ -52,6 +56,10 @@ export default function App() {
           <Route path="products" element={<ProductsPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="customers" element={<CustomersPage />} />
+          <Route path="procurement" element={<ProcurementPage />} />
+          <Route path="promotions" element={<PromotionsPage />} />
+          <Route path="expenses" element={<ExpensesPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
 

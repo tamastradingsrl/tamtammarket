@@ -2,6 +2,7 @@ import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import {
   ShoppingCart, LayoutDashboard, Package, Warehouse,
   BarChart3, Settings, LogOut, ChevronRight, Store,
+  Users, Truck, Tag, Receipt,
 } from "lucide-react";
 import { useAuthStore } from "@/store/auth";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,13 @@ const navItems = [
   { to: "/products", label: "Produse", icon: Package },
   { to: "/inventory", label: "Stoc & Recepții", icon: Warehouse },
   { to: "/reports", label: "Rapoarte", icon: BarChart3 },
-  { to: "/settings", label: "Setări", icon: Settings },
+];
+
+const businessItems = [
+  { to: "/customers", label: "Clienți CRM", icon: Users },
+  { to: "/procurement", label: "Achiziții", icon: Truck },
+  { to: "/promotions", label: "Promoții", icon: Tag },
+  { to: "/expenses", label: "Cheltuieli", icon: Receipt },
 ];
 
 export default function DashboardLayout() {
@@ -29,7 +36,7 @@ export default function DashboardLayout() {
           </div>
           <div>
             <p className="font-bold text-white text-sm leading-tight">TamTamMarket</p>
-            <p className="text-slate-500 text-xs">Admin</p>
+            <p className="text-slate-500 text-xs">Business Suite</p>
           </div>
         </div>
 
@@ -49,7 +56,11 @@ export default function DashboardLayout() {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
+        <nav className="flex-1 px-3 py-3 space-y-0.5 overflow-y-auto">
+          {/* Core */}
+          <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-widest px-3 pb-1 pt-1">
+            Operațiuni
+          </p>
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -68,6 +79,47 @@ export default function DashboardLayout() {
               {item.label}
             </NavLink>
           ))}
+
+          {/* Business modules */}
+          <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-widest px-3 pb-1 pt-3">
+            Management Business
+          </p>
+          {businessItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-blue-600 text-white"
+                    : "text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+                )
+              }
+            >
+              <item.icon className="w-4 h-4 shrink-0" />
+              {item.label}
+            </NavLink>
+          ))}
+
+          {/* Settings */}
+          <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-widest px-3 pb-1 pt-3">
+            Configurare
+          </p>
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors",
+                isActive
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+              )
+            }
+          >
+            <Settings className="w-4 h-4 shrink-0" />
+            Setări
+          </NavLink>
         </nav>
 
         {/* User */}

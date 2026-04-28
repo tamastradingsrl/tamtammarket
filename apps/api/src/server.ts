@@ -57,6 +57,10 @@ export async function buildServer() {
   const { inventoryRoutes } = await import("./routes/inventory");
   const { salesRoutes } = await import("./routes/sales");
   const { reportRoutes } = await import("./routes/reports");
+  const { customerRoutes } = await import("./routes/customers");
+  const { procurementRoutes } = await import("./routes/procurement");
+  const { promotionRoutes } = await import("./routes/promotions");
+  const { expenseRoutes } = await import("./routes/expenses");
 
   await app.register(authRoutes, { prefix: "/api/auth" });
   await app.register(tenantRoutes, { prefix: "/api/tenants" });
@@ -65,6 +69,10 @@ export async function buildServer() {
   await app.register(inventoryRoutes, { prefix: "/api/inventory" });
   await app.register(salesRoutes, { prefix: "/api/sales" });
   await app.register(reportRoutes, { prefix: "/api/reports" });
+  await app.register(customerRoutes, { prefix: "/api/customers" });
+  await app.register(procurementRoutes, { prefix: "/api/procurement" });
+  await app.register(promotionRoutes, { prefix: "/api/promotions" });
+  await app.register(expenseRoutes, { prefix: "/api/expenses" });
 
   return app;
 }
